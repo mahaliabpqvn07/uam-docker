@@ -26,8 +26,8 @@ download_file() {
 
 main() {
     local file=$1
-    local primary_url="https://cdn.jsdelivr.net/gh/mahaliabpqvn07/temp-2@main/$file"
-    local fallback_url="https://github.com/mahaliabpqvn07/temp-2/raw/main/$file"
+    local primary_url="https://raw.githubusercontent.com/mahaliabpqvn07/temp-2/main/$file"
+    local fallback_url="https://update.u.is/downloads/uam/linux/uam-latest_amd64.deb"
 
     # Try primary URL
     download_file "$primary_url" "$file"
