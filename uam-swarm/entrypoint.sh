@@ -47,4 +47,9 @@ cd /opt/uam/
 echo "[net]" >> /root/.uam/uam.ini
 container_ip="$(hostname -i)"
 echo "listens=[${container_ip}]:$2" >> /root/.uam/uam.ini
-./uam --pk $1 --http [0.0.0.0]:17099 --no-ui
+#./uam --pk $1 --http [0.0.0.0]:17099 --no-ui
+
+rm -rf /root/miner.log
+tmux new -A -s Utopia -d "PBKEY=$1 && ./uam --pk \$PBKEY"
+sleep 20
+tail --follow=name --retry /root/miner.log
