@@ -38,7 +38,7 @@ main() {
 }
 
 cd /tmp
-apt-get -o Acquire::Check-Valid-Until=false update && apt-get -yq install wget libglib2.0-0 dnsmasq ca-certificates
+apt-get -o Acquire::Check-Valid-Until=false update && apt-get -yq install wget libglib2.0-0 dnsmasq ca-certificates tmux
 file=uam-latest_amd64.deb
 rm $file
 main "$file"
