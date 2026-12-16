@@ -1,24 +1,25 @@
 version: '2.2'
 
 services:
-  uam:
+  uam_1:
     image: debian:bookworm-slim
-    container_name: uam
-    hostname: uam
+    container_name: uam_1
+    hostname: uam_1
+    network_mode: host
     restart: always
-    ulimits:
-      memlock: -1
+    stop_grace_period: 5s
     cap_add:
-      - NET_ADMIN
+      - IPC_LOCK
+    ulimits:
+      rtprio: 95
+      memlock: -1
+    oom_score_adj: -700
+    mem_swappiness: 10
+    tmpfs:
+      - /root/.uam:size=1000m
     volumes:
       - "./entrypoint.sh:/opt/entrypoint.sh"
-      - "/opt/uam_data/uam:/root/.uam"
     command: /bin/sh -c "chmod +x /opt/entrypoint.sh && /opt/entrypoint.sh $${PBKEY} $${PPORT} $${NETLIMUP} $${NETLIMDOWN}"
-    ports:
-      - "127.0.0.1:18100:17099"
-      - "4260:4260"
     environment:
       - PBKEY=${PBKEY}
-      - PPORT=4260
-      - NETLIMUP=10000
-      - NETLIMDOWN=18000
+      - PPORT=4160
