@@ -19,6 +19,7 @@ services:
       - /root/.uam:size=1000m
     volumes:
       - "./entrypoint.sh:/opt/entrypoint.sh"
-    command: /bin/sh -c "chmod +x /opt/entrypoint.sh && /opt/entrypoint.sh $${PBKEY}"
+    command: /bin/sh -c "chmod +x /opt/entrypoint.sh && /opt/entrypoint.sh $${PBKEY} $${PPORT}"
     environment:
       - PBKEY=${PBKEY}
+      - PPORT=4160
