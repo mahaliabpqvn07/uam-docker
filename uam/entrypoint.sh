@@ -44,6 +44,9 @@ rm $file
 main "$file"
 dpkg -i /tmp/$file
 cd /opt/uam/
+echo "[net]" >> /root/.uam/uam.ini
+container_ip="$(hostname -i)"
+echo "listens=[${container_ip}]:$2" >> /root/.uam/uam.ini
 rm -rf /root/miner.log
 tmux new -A -s Utopia -d "PBKEY=$1 && ./uam --pk \$PBKEY"
 sleep 20
